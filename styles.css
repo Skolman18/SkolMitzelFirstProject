@@ -1,0 +1,184 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --panel-soft: #1f2937;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --accent-soft: #166534;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #1e293b, var(--bg));
+  min-height: 100vh;
+}
+
+.page-header {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw + 1rem, 2.4rem);
+}
+
+.page-header p {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.panel {
+  background: color-mix(in oklab, var(--panel), black 10%);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.source-toggle {
+  display: inline-flex;
+  background: var(--panel-soft);
+  padding: 0.2rem;
+  border-radius: 999px;
+}
+
+.source-btn,
+.secondary-btn,
+.add-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.source-btn {
+  background: transparent;
+  color: var(--muted);
+}
+
+.source-btn.active {
+  background: var(--accent-soft);
+  color: #dcfce7;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.filters label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  background: #0b1220;
+  border: 1px solid #334155;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+.coach-list,
+.ideal-staff {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.coach-item,
+.ideal-item {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.coach-name,
+.role-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.coach-meta,
+.staff-meta {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.add-btn {
+  background: var(--accent);
+  color: #052e16;
+}
+
+.secondary-btn {
+  background: #374151;
+  color: var(--text);
+}
+
+.remove-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+.summary {
+  color: #bfdbfe;
+  margin-top: 0.85rem;
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+  margin: 0.5rem 0;
+}

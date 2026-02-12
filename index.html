@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NFL Dream Coaching Staff Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>NFL Dream Coaching Staff Builder</h1>
+      <p>
+        Mix and match current NFL and college coaches to build your perfect staff.
+      </p>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Coach Pool</h2>
+          <div class="source-toggle" role="tablist" aria-label="Coach source selector">
+            <button class="source-btn active" data-source="nfl" role="tab" aria-selected="true">
+              NFL Staffs
+            </button>
+            <button class="source-btn" data-source="college" role="tab" aria-selected="false">
+              College Staffs
+            </button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label>
+            Search
+            <input id="searchInput" type="search" placeholder="Name, team, role..." />
+          </label>
+          <label>
+            Role
+            <select id="roleFilter">
+              <option value="all">All roles</option>
+            </select>
+          </label>
+        </div>
+
+        <ul id="coachList" class="coach-list" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Your Ideal Staff</h2>
+          <button id="clearBtn" class="secondary-btn">Clear All</button>
+        </div>
+
+        <ul id="idealStaff" class="ideal-staff"></ul>
+        <p id="summary" class="summary"></p>
+      </section>
+    </main>
+
+    <template id="coachItemTemplate">
+      <li class="coach-item">
+        <div>
+          <p class="coach-name"></p>
+          <p class="coach-meta"></p>
+        </div>
+        <button class="add-btn">Add</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
